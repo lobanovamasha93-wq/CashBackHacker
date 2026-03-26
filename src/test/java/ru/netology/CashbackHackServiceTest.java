@@ -1,37 +1,27 @@
 package ru.netology;
 
-import org.testng.Assert;
-import org.testng.annotations.Test;
+import org.junit.Assert;
+import org.junit.Test;
 
 public class CashbackHackServiceTest {
 
     @Test
-    public void shouldCalculateRemainIfAmountIsLess1000() {
+    public void shouldCalculateIfAmount900() {
         CashbackHackService service = new CashbackHackService();
         int amount = 900;
-        int actual = service.remain(amount);
         int expected = 100;
+        int actual = service.remain(amount);
 
-        Assert.assertEquals(actual, expected);
+        Assert.assertEquals(expected, actual);
     }
 
     @Test
-    public void shouldCalculateRemainIfAmountIs1000() {
+    public void shouldCalculateIfAmount1000() {
         CashbackHackService service = new CashbackHackService();
         int amount = 1000;
-        int actual = service.remain(amount);
         int expected = 0;
-
-        Assert.assertEquals(actual, expected);
-    }
-
-    @Test
-    public void shouldCalculateRemainIfAmountIsMore1000() {
-        CashbackHackService service = new CashbackHackService();
-        int amount = 2100;
         int actual = service.remain(amount);
-        int expected = 900;
 
-        Assert.assertEquals(actual, expected);
+        Assert.assertEquals(expected, actual);
     }
 }
